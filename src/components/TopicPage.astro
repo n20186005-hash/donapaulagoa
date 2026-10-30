@@ -1,0 +1,282 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CATEGORY_LABELS, topicPath, resolveRelated } from '../data/topics';
+import { TOPICS } from '../data/topics';
+import { SITE_ORIGIN, ATTRACTION_FULL_NAME, MAPS_SHARE_URL } from '../data/site';
+import type { Topic } from '../data/topics-types';
+
+interface Props {
+	topic: Topic;
+}
+const { topic } = Astro.props;
+
+const canonical = new URL(`${topic.category}/${topic.slug}/`, SITE_ORIGIN).href;
+const homeCrumb = { name: 'Home', url: new URL('/', SITE_ORIGIN).href };
+const categoryCrumb = {
+	name: CATEGORY_LABELS[topic.category],
+	url: canonical
+};
+const crumbs = [homeCrumb, categoryCrumb];
+
+const webpageId = `${SITE_ORIGIN}#webpage-${topic.category}-${topic.slug}`;
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'WebPage',
+			'@id': webpageId,
+			name: topic.h1,
+			url: canonical,
+			inLanguage: 'en-IN',
+			isPartOf: { '@id': `${SITE_ORIGIN}#website` },
+			about: { '@id': `${SITE_ORIGIN}#attraction` },
+			dateModified: topic.updated
+		},
+		{
+			'@type': 'BreadcrumbList',
+			itemListElement: crumbs.map((c, i) => ({
+				'@type': 'ListItem',
+				position: i + 1,
+				name: c.name,
+				item: c.url
+			}))
+		},
+		{
+			'@type': 'FAQPage',
+			mainEntity: topic.faqs.map((f) => ({
+				'@type': 'Question',
+				name: f.q,
+				acceptedAnswer: { '@type': 'Answer', text: f.a }
+			}))
+		}
+	]
+};
+
+const relatedTopics = topic.related
+	.map((ref) => resolveRelated(ref, TOPICS))
+	.filter((t): t is Topic => Boolean(t));
+---
+
+<BaseLayout title={topic.metaTitle} description={topic.metaDescription} path={topicPath(topic)}>
+	<script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)}></script>
+	<main>
+		<section class="section">
+			<div class="wrap">
+				<nav class="crumbs" aria-label="Breadcrumb">
+					<a href="/">Home</a>
+					<span aria-hidden="true">›</span>
+					<span>{CATEGORY_LABELS[topic.category]}</span>
+				</nav>
+
+				<p class="eyebrow">{CATEGORY_LABELS[topic.category]}</p>
+				<h1 class="serif" style="margin:0.2rem 0 0.6rem;">{topic.h1}</h1>
+				<p class="lead">{topic.lead}</p>
+				<p class="updated">Verified {topic.updated} · Independent guide</p>
+
+				{
+					topic.facts && (
+						<dl class="facts">
+							{topic.facts.map(([k, v]) => (
+								<div class="fact">
+									<dt>{k}</dt>
+									<dd>{v}</dd>
+								</div>
+							))}
+						</dl>
+					)
+				}
+
+				{
+					topic.blocks.map((b) => (
+						<div class="block">
+							<h2>{b.heading}</h2>
+							{b.paragraphs && (
+								<div class="prose">
+									{b.paragraphs.map((p) => (
+										<p>{p}</p>
+									))}
+								</div>
+							)}
+							{b.bullets && (
+								<ul class="bullets">
+									{b.bullets.map((li) => (
+										<li>{li}</li>
+									))}
+								</ul>
+							)}
+							{b.callout && <p class="callout">{b.callout}</p>}
+						</div>
+					))
+				}
+
+				<div class="block">
+					<h2>Frequently asked questions</h2>
+					<div class="faq">
+						{
+							topic.faqs.map((f) => (
+								<details>
+									<summary>{f.q}</summary>
+									<div class="prose">
+										<p>{f.a}</p>
+									</div>
+								</details>
+							))
+						}
+					</div>
+				</div>
+
+				{
+					relatedTopics.length > 0 && (
+						<div class="block">
+							<h2>Related guides</h2>
+							<div class="rel-grid">
+								{relatedTopics.map((t) => (
+									<a class="rel-card" href={topicPath(t)}>
+										<span class="rel-cat">{CATEGORY_LABELS[t.category]}</span>
+										<span class="rel-title">{t.h1}</span>
+									</a>
+								))}
+							</div>
+						</div>
+					)
+				}
+
+				<p class="disclaimer">
+					This is an independent third-party visitor guide to {ATTRACTION_FULL_NAME}. It is not affiliated
+					with the Government of Goa, Goa Tourism or any official ticketing body. Verify current charges,
+					hours, access and activities on-site or through official sources before travel.
+					<a href={MAPS_SHARE_URL} rel="noopener" target="_blank">View on Google Maps</a>.
+				</p>
+			</div>
+		</section>
+	</main>
+</BaseLayout>
+
+<style>
+	.crumbs {
+		font-size: 0.9rem;
+		color: var(--muted);
+		display: flex;
+		gap: 0.5rem;
+		align-items: center;
+		margin-bottom: 1rem;
+	}
+	.crumbs a {
+		color: var(--accent);
+		text-decoration: none;
+	}
+	.eyebrow {
+		color: var(--accent);
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		font-size: 0.85rem;
+		margin: 0;
+	}
+	.lead {
+		font-size: 1.15rem;
+		color: var(--ink);
+		max-width: 70ch;
+	}
+	.updated {
+		color: var(--muted);
+		font-size: 0.9rem;
+	}
+	.facts {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		gap: 0.75rem;
+		margin: 1.5rem 0;
+	}
+	.fact {
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: 10px;
+		padding: 0.8rem 1rem;
+	}
+	.fact dt {
+		font-size: 0.8rem;
+		color: var(--muted);
+		text-transform: uppercase;
+		letter-spacing: 0.03em;
+	}
+	.fact dd {
+		margin: 0.25rem 0 0;
+		font-weight: 600;
+	}
+	.block {
+		margin: 2rem 0;
+	}
+	.block h2 {
+		font-size: 1.4rem;
+		margin-bottom: 0.6rem;
+	}
+	.prose p {
+		max-width: 72ch;
+		line-height: 1.7;
+	}
+	.bullets {
+		max-width: 72ch;
+		line-height: 1.7;
+		padding-left: 1.2rem;
+	}
+	.callout {
+		background: color-mix(in srgb, var(--accent) 12%, white);
+		border-left: 4px solid var(--accent);
+		padding: 0.8rem 1rem;
+		border-radius: 0 8px 8px 0;
+		max-width: 72ch;
+		margin-top: 0.8rem;
+	}
+	.faq details {
+		border: 1px solid var(--border);
+		border-radius: 10px;
+		padding: 0.6rem 1rem;
+		margin-bottom: 0.6rem;
+		background: var(--surface);
+	}
+	.faq summary {
+		cursor: pointer;
+		font-weight: 600;
+	}
+	.rel-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+		gap: 0.75rem;
+	}
+	.rel-card {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		padding: 0.9rem 1rem;
+		border: 1px solid var(--border);
+		border-radius: 10px;
+		background: var(--surface);
+		text-decoration: none;
+		color: inherit;
+	}
+	.rel-card:hover {
+		border-color: var(--accent);
+	}
+	.rel-cat {
+		font-size: 0.78rem;
+		color: var(--accent);
+		text-transform: uppercase;
+		letter-spacing: 0.03em;
+	}
+	.rel-title {
+		font-weight: 600;
+	}
+	.disclaimer {
+		margin-top: 2.5rem;
+		padding-top: 1.2rem;
+		border-top: 1px solid var(--border);
+		color: var(--muted);
+		font-size: 0.9rem;
+		max-width: 72ch;
+	}
+	.disclaimer a {
+		color: var(--accent);
+	}
+</style>

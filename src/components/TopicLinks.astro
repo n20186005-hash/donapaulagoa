@@ -1,0 +1,82 @@
+---
+import { TOPICS, CATEGORY_LABELS, topicPath } from '../data/topics';
+import type { TopicCategory } from '../data/topics-types';
+
+const order: TopicCategory[] = ['visit', 'transport', 'history', 'nearby', 'food', 'itineraries'];
+const grouped = order.map((cat) => ({
+	cat,
+	label: CATEGORY_LABELS[cat],
+	topics: TOPICS.filter((t) => t.category === cat)
+}));
+---
+
+<section class="section" id="guides">
+	<div class="wrap">
+		<p class="eyebrow">Visitor guides</p>
+		<h2 class="serif">Plan every part of your Dona Paula visit</h2>
+		<p class="lead">
+			Practical, independently checked guides to timings, fees, transport, history, nearby spots and
+			itineraries — built around the questions travellers actually search for.
+		</p>
+
+		<div class="groups">
+			{
+				grouped.map((g) => (
+					<div class="group">
+						<h3>{g.label}</h3>
+						<ul>
+							{g.topics.map((t) => (
+								<li>
+									<a href={topicPath(t)}>{t.h1}</a>
+								</li>
+							))}
+						</ul>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.eyebrow {
+		color: var(--accent);
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		font-size: 0.85rem;
+		margin: 0;
+	}
+	.lead {
+		max-width: 70ch;
+		color: var(--ink);
+	}
+	.groups {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: 1.5rem;
+		margin-top: 1.5rem;
+	}
+	.group h3 {
+		font-size: 1.1rem;
+		margin: 0 0 0.5rem;
+		padding-bottom: 0.3rem;
+		border-bottom: 2px solid var(--border);
+	}
+	.group ul {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+	}
+	.group a {
+		color: var(--ink);
+		text-decoration: none;
+		font-weight: 500;
+	}
+	.group a:hover {
+		color: var(--accent);
+	}
+</style>

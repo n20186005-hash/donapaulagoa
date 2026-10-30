@@ -1,0 +1,16 @@
+---
+import TopicPage from '../../components/TopicPage.astro';
+import { getTopicsByCategory } from '../../data/topics';
+import type { Topic } from '../../data/topics-types';
+
+export function getStaticPaths() {
+	return getTopicsByCategory('history').map((t) => ({
+		params: { topic: t.slug },
+		props: { topic: t }
+	}));
+}
+
+const { topic } = Astro.props as { topic: Topic };
+---
+
+<TopicPage topic={topic} />

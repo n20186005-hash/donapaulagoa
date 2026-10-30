@@ -62,7 +62,7 @@ export const MAPS_SEARCH_URL =
 
 /** Google Maps rating snapshot, checked 20 October 2026. */
 export const RATING_VALUE = 4.1;
-export const RATING_COUNT = 50489;
+export const RATING_COUNT = 50561;
 export const RATING_SYNC = 'Google Maps listing, checked 20 October 2026';
 
 // --- Visitor-facing facts (subject to change) ---------------------------
