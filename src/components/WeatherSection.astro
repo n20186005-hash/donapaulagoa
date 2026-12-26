@@ -1,2 +1,22 @@
-<section id="weather" class="bg-[#eef6f4] py-20"><div class="wrap"><p class="eyebrow">Plan around the weather</p><h2 class="serif mt-3 text-4xl font-bold">Panaji weather &amp; coastal conditions</h2><p class="mt-4 max-w-3xl leading-8">Weather is loaded for the viewpoint area when this page opens. Forecasts are estimates and cannot establish whether the jetty, boats or water activities are open or safe.</p><p id="wx-risk" class="wx-risk" role="status" hidden></p><div class="wx-panel mt-8"><div class="card p-7"><h3>Current conditions</h3><p id="wx-now" class="wx-now">Weather not loaded</p><dl id="wx-now-extra" class="wx-extra"></dl></div><div class="card p-7"><h3>Next 7 days</h3><ul id="wx-forecast" class="wx-days"><li>Forecast appears here when available.</li></ul></div></div><div class="wx-advice"><div class="card p-6"><h3>What to wear</h3><ul id="wx-dress"><li>Light, breathable clothes and secure footwear.</li></ul></div><div class="card p-6"><h3>Plan your visit</h3><ul id="wx-plan"><li>Current conditions are unavailable. Check a current local forecast before leaving.</li></ul></div><div class="card p-6"><h3>What to bring</h3><ul id="wx-items"><li>Drinking water and sun protection.</li></ul></div></div><p id="wx-status" class="wx-status" role="status">Weather unavailable until refreshed in your browser.</p><p id="wx-marine-status" class="wx-note">Sea-state data unavailable. Do not infer safe water conditions.</p><p class="wx-note">Forecast and marine data: <a class="link" href="https://open-meteo.com/">Open-Meteo</a>, <a class="link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Display times use India Standard Time. Follow on-site restrictions and official warnings.</p><noscript><p class="wx-note">JavaScript is off. Check a current weather forecast separately.</p></noscript></div></section>
-<script src="/weather.js" type="module" is:inline></script>
+<section id="weather" class="bg-[#eef6f4] py-20">
+  <div class="wrap">
+    <p class="eyebrow">Plan around the weather</p>
+    <h2 class="serif mt-3 text-4xl font-bold">Panaji weather &amp; coastal conditions</h2>
+    <p class="mt-4 max-w-3xl leading-8">Check the Panaji city forecast and the coastal forecast for Goa before leaving. Follow local access restrictions and official warnings at the viewpoint.</p>
+    <div class="wx-panel mt-8">
+      <div class="card p-7">
+        <h3>Panaji weather</h3>
+        <p><a class="link" href="https://mausam.imd.gov.in/goa/">India Meteorological Department: Met Centre Goa</a></p>
+      </div>
+      <div class="card p-7">
+        <h3>Goa coastal conditions</h3>
+        <p><a class="link" href="https://incois.gov.in/oceanservices/osfforecast.jsp">INCOIS Ocean State Forecast</a></p>
+      </div>
+    </div>
+    <div class="wx-advice">
+      <div class="card p-6"><h3>What to wear</h3><ul><li>Light, breathable clothes and secure footwear.</li></ul></div>
+      <div class="card p-6"><h3>Plan your visit</h3><ul><li>Check access to the jetty separately. Avoid exposed coastal paths during thunderstorms.</li></ul></div>
+      <div class="card p-6"><h3>What to bring</h3><ul><li>Drinking water and sun protection.</li></ul></div>
+    </div>
+  </div>
+</section>

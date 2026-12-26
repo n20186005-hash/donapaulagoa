@@ -18,6 +18,6 @@ A historical Commons photograph is served locally with visible source, author, d
 
 ## Weather and privacy
 
-`public/weather.js` loads Open-Meteo forecast and marine estimates in the browser, validates observation freshness and forecast fields, and uses a best-effort 30-minute session cache. There is no build-time weather snapshot. Missing data is labelled unavailable and never implies safe water or favourable weather. Model data is attributed to Open-Meteo under CC BY 4.0. Stable `.wx-*` classes style client output.
+The weather section links to IMD Goa and the INCOIS Ocean State Forecast. The guide makes no automatic weather or marine requests and leaves access and safety decisions to local operators and official warnings.
 
-`public/consent.js` defaults optional analytics to off. Withdrawal applies immediate runtime denial; regrant updates the same analytics runtime. Failed storage writes are handled, with a tab denial veto and truthful persistence notice. The privacy page describes hosting, Maps, Open-Meteo and browser storage. Legacy `/sw.js` retires only this guide's prior offline caches and unregisters itself; no new service worker is registered.
+`public/consent.js` defaults optional analytics to off. Withdrawal applies immediate runtime denial; regrant updates the same analytics runtime. Failed storage writes are handled, with a tab denial veto and truthful persistence notice. The privacy page describes hosting, Maps, external forecast links and browser storage. Legacy `/sw.js` retires only this guide's prior offline caches and unregisters itself; no new service worker is registered.

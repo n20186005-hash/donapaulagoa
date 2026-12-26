@@ -1,7 +1,7 @@
 {
   "name": "Dona Paula View Point Guide",
   "short_name": "Dona Paula",
-  "description": "Independent, non-profit visitor guide to Dona Paula View Point / Dona Paula Jetty in Panaji, Goa, India.",
+  "description": "Independent visitor guide to Dona Paula View Point / Dona Paula Jetty in Panaji, Goa, India.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
