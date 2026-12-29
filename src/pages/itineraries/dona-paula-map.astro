@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+const tourUrl = 'https://www.viator.com/en-IN/tours/Goa/Private-Portuguese-Heritage-Tour-Se-Cathedral-Basilica-of-Bom-Jesus-and-Dona-Paula-Beach-in-Goa/d4594-5588GETSG4PD?pid=P00339361&mcid=42383&medium=link&campaign=donapaulagoa-com';
 const routes = [
 ['Panaji heritage','#8f3522','3–4 hours · Architecture and street photography','Start with the story behind the jetty, then trade the open horizon for the close detail of Panaji’s balconies. Reserve a local walk only if you want commentary. Agree on a meeting point before leaving the coast.',[
 ['Dona Paula View Point','/history/image-of-india-statue/','Morning · 35–45 min. Start at the jetty gate. Check the posted tariff and open sections before paying. Find the sculpture from the public promenade and compare its story with the local legend.'],
@@ -65,7 +66,15 @@ const faqs = [
 <figcaption>Sketch map · North up, distances compressed. Dashed lines show stop order by road, foot or ferry.</figcaption></figure>
 <nav aria-label="Choose an outing">{routes.map(([name,color,time],i)=><a class="key" style={{borderLeftColor:color}} href={'#trip-'+i}><b>{i+1} · {name}</b><br/>{time}</a>)}</nav></div>
 <p>Times are planning allowances from Dona Paula and back, including short breaks. Allow longer for queues and meals. Check live road conditions before setting out.</p>
-{routes.map(([name,color,time,intro,stops],i)=><article id={'trip-'+i} style={{borderTopColor:color}}><h2>{i+1} · {name}</h2><b>{time}</b><p>{intro}</p><ol>{stops.map(([label,url,tip])=><li><a href={url}>{label}</a><br/>{tip}</li>)}</ol><p>{ends[i]}</p></article>)}
+{routes.map(([name,color,time,intro,stops],i)=><article id={'trip-'+i} style={{borderTopColor:color}}><h2>{i+1} · {name}</h2><b>{time}</b><p>{intro}</p>
+{i === 0 && <aside class="tour" aria-labelledby="tour-title">
+  <h3 id="tour-title">Optional private tour by car · 6 hours</h3>
+  <p>Prefer a guide and pickup? This paid tour combines Fontainhas with Sé Cathedral and the Basilica of Bom Jesus in Old Goa. It includes views of Dona Paula Jetty and a 30-minute stop at Dona Paula Beach.</p>
+  <p>An English-speaking guide and air-conditioned car are included. Food and drinks cost extra. Check pickup arrangements and inclusions on Viator. For the shorter self-guided route below, check <a href="/visit/entry-fee/">jetty admission</a> separately.</p>
+  <p id="tour-disclosure">We may earn a commission if you book through this link. The tour is separate from viewpoint admission.</p>
+  <a class="tour-link" href={tourUrl} rel="sponsored" aria-describedby="tour-disclosure">Check tour prices on Viator</a>
+</aside>}
+<ol>{stops.map(([label,url,tip])=><li><a href={url}>{label}</a><br/>{tip}</li>)}</ol><p>{ends[i]}</p></article>)}
 <h2>Before leaving Panaji</h2>
 <p>November to February mornings suit longer walks. In the usual June–September monsoon, stay out of the sea even at ankle depth. At any time, obey closures and lifeguards. Avoid wet rocks, exposed edges and wave spray. Move indoors for thunder. Call <a href="https://112.gov.in/">112</a> in an emergency.</p>
 <p><a href="https://mausam.imd.gov.in/imd_latest/contents/subdivisionwise-warning_mc.php?id=19">Goa weather warnings</a> · <a href="https://www.goa.gov.in/wp-content/uploads/2026/10/gtdc-organization-citizen-charter-2025.pdf#page=21">Sea safety</a> · <a href="https://ktclgoa.com/smart-city-3-routes/">KTCL buses</a> · <a href="https://rnd.goa.gov.in/ferry-routes/">Ferry routes</a> · <a href="https://gscgoa.org/plan-a-visit/opening-hours/">Science Centre hours</a> and <a href="https://gscgoa.org/plan-a-visit/ticket-rates/">tickets</a></p>
@@ -90,4 +99,10 @@ a:focus-visible,summary:focus-visible{outline:3px solid #883400;outline-offset:3
 a,summary,article{scroll-margin-block:110px}
 .pair{display:grid;align-items:center;gap:22px;margin:2rem 0}
 @media(min-width:760px){.pair{grid-template-columns:45% 1fr}}
+.tour{margin:1.5rem 0;padding:clamp(16px,3vw,26px);border-radius:20px;background:#f4e6d1;color:#072e33}
+.tour h3{font:bold 1.5rem/1.25 Georgia,serif}
+.tour .tour-link{display:flex;align-items:center;justify-content:center;min-height:64px;width:100%;padding:8px 12px;text-align:center;line-height:1.3;font-size:18px;font-weight:750;background:#072e33;color:white;border-radius:14px;text-decoration:none}
+.tour .tour-link:hover{background:#095960}
+.tour .tour-link:focus-visible{outline:4px solid #883400;outline-offset:4px}
+@media(min-width:640px){.tour .tour-link{width:320px;max-width:100%}}
 </style>
