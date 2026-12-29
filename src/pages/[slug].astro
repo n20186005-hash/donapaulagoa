@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+export function getStaticPaths(){
+return [
+['fontainhas','Fontainhas on foot from Church Square','St Sebastian Chapel Fontainhas Panaji Goa','Allow an hour for the lanes around St Sebastian’s Chapel. Start at Church Square and walk east towards the old quarter. Leave the car on the edge of the neighbourhood.','Look up at the projecting balconies and tiled eaves. Notice how a shaded threshold gives way almost immediately to the street. Leave those thresholds clear and take a wider street view only where permitted.','Choose a short loop in the morning before the streets heat up. End by a main road where a driver can stop legally. In heavy rain skip the slippery lanes and agree a pickup before leaving the square.','/nearby/panaji-heritage/','Panaji heritage walk','0'],
+['salim-ali-bird-sanctuary','Salim Ali Bird Sanctuary via Ribandar','Dr Salim Ali Bird Sanctuary Chorao Goa','Take the Chorão ferry from Ribandar for the mangroves on the western side of the island. Confirm with forest staff that the trail is open before committing to the crossing.','Listen first. Stand still on the permitted path and scan the mud between the roots, then the branches above the channel. The tide changes how much mud is visible. Binoculars let you look without moving closer or playing calls.','Allow an hour or more ashore. Ask the entrance staff about current charges and footwear for the trail. If a boat outing is cancelled, use only open paths. Save enough daylight to find the ferry queue.','https://www.goa.gov.in/places/dr-salim-ali-bird-sanctuary/','Goa sanctuary information','1'],
+['divar-island','Divar Island by the Piedade ferry','Our Lady of Compassion Church Piedade Divar Goa','Choose the Old Goa crossing for Piedade. Agree on a return fare and queue time with a driver before boarding. A ride to the mainland landing alone leaves you without transport for the hill.','Start by the Church of Our Lady of Compassion. Look down from the public road to trace the boundaries of the fields. Continue towards Naroa on Divar for the historic temple landscape. The present Saptakoteshwar temple across the water requires a different journey.','Avoid driving onto farm tracks for a photograph. Check for works at Koti Tirth and turn back at any barrier. If the ferry queue builds, omit Naroa and retrace your way via Piedade.','https://goa-tourism.com/popular-destination/divar-island/','Divar visitor guide','4']
+].map(([slug,title,pin,lead,look,returnTrip,source,label,id])=>({params:{slug},props:{slug,title,pin,lead,look,returnTrip,source,label,id}}))
+}
+const {slug,title,pin,lead,look,returnTrip,source,label,id}=Astro.props;
+---
+<BaseLayout path={'/'+slug+'/'} title={title+' | Goa Guide'} description={lead.split('.')[0]+'. Plan your stop and return to Dona Paula.'}>
+<article class="wrap prose py-16 max-w-3xl">
+<p class="eyebrow">Beyond Dona Paula</p>
+<h1 class="serif my-6 text-4xl font-bold">{title}</h1>
+<p>{lead}</p><h2>What to look for</h2><p>{look}</p><h2>Plan the return</h2><p>{returnTrip}</p>
+<p class="my-6"><a class="link" href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(pin)}>Locate {pin}</a> · <a class="link" href={source}>{label}</a></p>
+<a class="link" href={'/itineraries/dona-paula-map/#trip-'+id}>See the complete route from Dona Paula</a>
+</article>
+</BaseLayout>

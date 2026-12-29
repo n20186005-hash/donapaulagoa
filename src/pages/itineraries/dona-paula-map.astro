@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const routes = [
+['Panaji heritage','#8f3522','3–4 hours · Architecture and street photography','Start with the story behind the jetty, then trade the open horizon for the close detail of Panaji’s balconies. Reserve a local walk only if you want commentary. Agree on a meeting point before leaving the coast.',[
+['Dona Paula View Point','/history/image-of-india-statue/','Morning · 35–45 min. Start at the jetty gate. Check the posted tariff and open sections before paying. Find the sculpture from the public promenade and compare its story with the local legend.'],
+['Immaculate Conception Church','/nearby/panaji-heritage/','Taxi 25–45 min · 20 min before lunch. Look up at the turns of the white staircase from Church Square. No interior visit needed. Keep entrances clear during services.'],
+['Fontainhas','/fontainhas/','Walk 15–25 min · 45–60 min late morning. Follow public lanes towards St Sebastian’s Chapel. No street ticket. Ask before photographing people or homes and obey photo restrictions.']
+]],
+['Mangroves of Chorão','#17623f','5–6 hours · Birdwatchers with an early start','Follow the estuary upstream. From Dona Paula allow 15–30 minutes by taxi to the first stop. Confirm sanctuary access first and skip Miramar if it would cost you the morning birdwatching window.',[
+['Miramar Beach','/nearby/miramar-beach/','First light · 15–25 min. Watch the mouth of the Mandovi from the dry upper beach. No boat or beach package required. Leave resting birds space.'],
+['Ribandar ferry landing','https://rnd.goa.gov.in/ribandar-chorao/','Taxi 25–45 min · 10–20 min early morning. Ask for the Chorão queue and check return service and any vehicle charge. Stay out of the loading lane.'],
+['Salim Ali Bird Sanctuary','/salim-ali-bird-sanctuary/','Allow 25–50 min for the ferry queue, crossing and walk · 60–90 min in the morning. Ask staff about entry fees and open paths. Scan exposed roots for movement.']
+]],
+['Three shores','#18519a','3–4 hours · Coastal views without a swim','Start at the southern bay, turn west to the headland and finish north along the coast. Book a waiting car if pickup is uncertain. Road transfers avoid rocks, private property and tidal cutoffs.',[
+['Vainguinim Beach','/nearby/vainguinim-beach/','Taxi from Dona Paula 10–20 min · 25–35 min mid-afternoon. Use a confirmed public approach for a view across the bay. Skip it if access is unclear. A resort pass is a separate purchase.'],
+['Dona Paula View Point','/visit/entry-fee/','Taxi 10–20 min plus final walk · 40–55 min late afternoon. Check jetty admission at the gate. Frame the headland behind the rail and leave if spray reaches the walkway.'],
+['Caranzalem Beach','/nearby/caranzalem-beach/','Taxi 10–20 min · 20–30 min before dusk. Choose a public entrance and look back along the curve of sand. No activity booking needed. Leave while the exit is still easy to see.']
+]],
+['Family science day','#70398a','4–5 hours · Children who need a cool break','Let one show time set the pace. Check the centre’s holiday closures and ticket options before leaving. If a show sells out, spend longer in the galleries and keep lunch flexible.',[
+['Dona Paula View Point','/visit/with-kids/','Morning · 20–30 min. Ask about child tariffs, steps and toilets before joining the queue. Hold small hands near railings. Give one adult responsibility for supervision.'],
+['Goa Science Centre','/nearby/goa-science-centre/','Taxi 15–25 min · 90–120 min late morning. Start with one hands-on exhibit each. Check gallery and planetarium charges separately and leave a lunch break.'],
+['Miramar Beach','/nearby/miramar-beach/','Auto or taxi 5–15 min · 15–25 min after lunch if cool. Look for three colours of passing boats from the landward side. No ride required. In heat or rain, finish indoors.']
+]],
+['Divar village day','#874d00','6–7 hours · Rural Goa by car and ferry','Arrange a driver willing to cross with the car and agree on waiting fees. Ask about both crossings before leaving Panaji. A guided island ride makes sense only with a confirmed meeting point, suitable weather and confident riders.',[
+['Old Goa ferry landing','/transport/from-old-goa/','Taxi from Dona Paula 40–65 min · 15 min in the morning. Confirm the Piedade crossing and vehicle fare. Save the return landing on your phone.'],
+['Our Lady of Compassion','/divar-island/','Allow 35–70 min for the queue, crossing and uphill drive · 30–45 min late morning. Look over the fields from public ground near the church. Keep services private. No tour needed for the exterior.'],
+['Naroa, Divar','https://goa-tourism.com/popular-destination/divar-island/','Drive 15–30 min · 30–45 min before lunch. Follow village roads towards the old temple site. Check local work barriers and permissions before approaching. Stay outside closed areas and off field bunds.']
+]]
+] as const;
+const ends = [
+'Return by taxi to Dona Paula in 25–45 minutes. If the lanes are crowded, finish at Church Square.',
+'Allow 60–100 minutes back by ferry and taxi to Dona Paula. A separate boat trip needs a confirmed operator, tide window and life jackets. The shore walk stands on its own.',
+'Allow 10–25 minutes by road back to Dona Paula. For sunset at the jetty, reverse the order and omit the bay if daylight runs short.',
+'Allow 15–30 minutes by road back to Dona Paula. Confirm child restraints with the driver in advance.',
+'Return via Piedade to Old Goa, then by road to Dona Paula. Keep 90–150 minutes for the journey and extra time for ferry disruptions.'
+];
+const faqs = [
+['Can I manage with just an hour?','Stay at Dona Paula. Check the queue and the last admission first. If either eats into your return time, enjoy the public approach where open and save Miramar for another day.'],
+['Can I take a bus all the way to the jetty?','Check the current Panaji service to Dona Paula Circle with KTCL. Allow for the final approach on foot or by auto. Confirm the last return and pick a taxi meeting point before sunset.'],
+['Is a jetty ticket enough for a swim or boat ride?','No. Treat the viewpoint as a dry stop. Jetty admission gives no assurance of sea access, a sailing or a lifeguarded area. Skip water activities during warnings or rough weather.'],
+['Which trip works in monsoon rain with children?','Go directly to the Science Centre if roads are safe and it is open. Drop the jetty and beach in high winds or lightning. Leave the island crossings for a settled day.']
+];
+---
+<BaseLayout path="/itineraries/dona-paula-map/" title="Dona Paula Travel Map | 5 Goa Routes from Panaji" description="Choose a Dona Paula route with stop times, ferry connections and dry alternatives for families. Compare five Goa trips on one map." ogTitle="Dona Paula and beyond · Five routes around Panaji">
+<div class="wrap atlas">
+<p class="eyebrow">Goa · Field guide</p>
+<h1 class="serif">Dona Paula and beyond · Five routes around Panaji</h1>
+<p>Pick one outing. The coast fits between lunch and dusk, while the two river islands need different ferries. Walk Panaji for architecture, follow the tide to Chorão for birds, compare three shores, take children to the Science Centre or cross to Divar for a village day.</p>
+<div class="pair"><figure>
+<svg viewBox="0 0 300 445" width="300" height="445" role="img" aria-label="North up. Dona Paula lies south-west of Panaji. Follow the shore north for Miramar, cross from Ribandar to Chorão or from Old Goa to Divar.">
+<rect width="300" height="445" fill="#bde5e2"/>
+<path fill="#f8eacb" d="M0 401Q38 356 32 333T55 237Q76 125 95 128L155 133L192 182L300 166V365L235 381Q115 348 60 419Z"/>
+<path fill="#c6d9a8" d="M100 0H212L198 98Q185 156 146 113Z M211 18L300 0V130L226 145Q204 120 219 55"/>
+<g stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="7 7">
+<path stroke="#8f3522" d="M48 382Q76 225 104 209L155 244"/>
+<path stroke="#17623f" d="M63 249Q126 190 181 201L168 108"/>
+<path stroke="#18519a" d="M166 369Q97 339 48 382L42 320"/>
+<path stroke="#70398a" d="M48 382L112 292L63 249"/>
+<path stroke="#874d00" d="M269 198L239 119L284 55"/>
+</g>
+<g font-size="17" fill="#072e33" font-weight="650">
+{[[104,209,76,183,'Church'],[155,244,174,255,'Fontainhas'],[63,249,9,231,'Miramar'],[181,201,195,211,'Ribandar'],[168,108,101,87,'Chorão'],[166,369,129,400,'Vainguinim'],[48,382,10,433,'Dona Paula'],[42,320,95,335,'Caranzalem'],[112,292,125,298,'Science Centre'],[269,198,221,232,'Old Goa'],[239,119,205,65,'Piedade'],[284,55,222,30,'Naroa']].map(([x,y,a,b,label])=><g><circle cx={x} cy={y} r="6" fill="#072e33" stroke="white" stroke-width="2"/><text x={a} y={b}>{label}</text></g>)}
+<text x="12" y="32">↑ N</text><text x="8" y="115" font-style="italic">Mandovi</text><text x="93" y="157">Panaji</text>
+</g></svg>
+<figcaption>Sketch map · North up, distances compressed. Dashed lines show stop order by road, foot or ferry.</figcaption></figure>
+<nav aria-label="Choose an outing">{routes.map(([name,color,time],i)=><a class="key" style={{borderLeftColor:color}} href={'#trip-'+i}><b>{i+1} · {name}</b><br/>{time}</a>)}</nav></div>
+<p>Times are planning allowances from Dona Paula and back, including short breaks. Allow longer for queues and meals. Check live road conditions before setting out.</p>
+{routes.map(([name,color,time,intro,stops],i)=><article id={'trip-'+i} style={{borderTopColor:color}}><h2>{i+1} · {name}</h2><b>{time}</b><p>{intro}</p><ol>{stops.map(([label,url,tip])=><li><a href={url}>{label}</a><br/>{tip}</li>)}</ol><p>{ends[i]}</p></article>)}
+<h2>Before leaving Panaji</h2>
+<p>November to February mornings suit longer walks. In the usual June–September monsoon, stay out of the sea even at ankle depth. At any time, obey closures and lifeguards. Avoid wet rocks, exposed edges and wave spray. Move indoors for thunder. Call <a href="https://112.gov.in/">112</a> in an emergency.</p>
+<p><a href="https://mausam.imd.gov.in/imd_latest/contents/subdivisionwise-warning_mc.php?id=19">Goa weather warnings</a> · <a href="https://www.goa.gov.in/wp-content/uploads/2026/10/gtdc-organization-citizen-charter-2025.pdf#page=21">Sea safety</a> · <a href="https://ktclgoa.com/smart-city-3-routes/">KTCL buses</a> · <a href="https://rnd.goa.gov.in/ferry-routes/">Ferry routes</a> · <a href="https://gscgoa.org/plan-a-visit/opening-hours/">Science Centre hours</a> and <a href="https://gscgoa.org/plan-a-visit/ticket-rates/">tickets</a></p>
+<p>Check your passport and visa requirements, keep offline copies of insurance and tickets, and download the return route. Carry small rupee notes for local rides, ask before relying on cards or UPI and check your mobile plan and plug adapter for India. Keep valuables close at queues. Cover shoulders and knees at churches. Check the bill before leaving an optional tip.</p>
+<p><a href="/transport/bus-to-dona-paula/">Bus approach</a> · <a href="/food/vegetarian-family/">Family meals</a> · <a href="/history/name-and-legend/">The local legend</a></p>
+<h2>Questions from the road</h2>
+{faqs.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}
+<h2>More ways to plan</h2>
+{[['one-hour','One hour'],['half-day-miramar','Half day with Miramar'],['family-science-centre','Family outing'],['sunset-evening','Sunset evening'],['panaji-one-day','A day in Panaji'],['rainy-day','Rainy day']].map(([url,label])=><a class="key" href={'/itineraries/'+url+'/'}>{label}</a>)}
+</div>
+</BaseLayout>
+<style>
+.atlas{max-width:820px;padding:4rem 0;line-height:1.75;overflow-wrap:anywhere}
+h1,h2{font-family:Georgia,serif;line-height:1.13;color:#072e33;font-weight:bold;margin:1rem 0}
+h1{font-size:clamp(2.2rem,5vw,4rem)}h2{font-size:2rem}p,li{margin:1rem 0}ol{list-style:decimal;padding-left:1.4rem}
+article{margin:2rem 0;border-top:5px solid;padding-top:1rem}
+svg{width:100%;height:auto;border-radius:20px}figcaption{font-size:.93rem}
+a{color:#095960;text-decoration:underline;text-underline-offset:3px;font-weight:650}
+.key,summary{display:block;padding:14px 16px;margin:10px 0;border-left:6px solid #0f6870;border-radius:12px;background:white;min-height:52px;text-decoration:none;font-weight:500}
+summary{cursor:pointer;display:list-item;font-weight:bold}
+a:focus-visible,summary:focus-visible{outline:3px solid #883400;outline-offset:3px}
+a,summary,article{scroll-margin-block:110px}
+.pair{display:grid;align-items:center;gap:22px;margin:2rem 0}
+@media(min-width:760px){.pair{grid-template-columns:45% 1fr}}
+</style>
